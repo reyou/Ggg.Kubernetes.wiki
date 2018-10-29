@@ -26,6 +26,19 @@ $ sudo apt-get update
 **kubeadm**: utility to configure the various components that make up a working cluster.    
 **kubernetes-cni**: represents the networking components.  
 
+* https://github.com/kubernetes/kubernetes/issues/59959
+
+```
+$ sudo vi /etc/apt/sources.list.d/kubernetes.list
+```
+Once you have some of these programs installed, you have to copy
+`deb http://apt.kubernetes.io/ kubernetes-xenial main` and paste into kubernetes.list and make an update of Ubuntu repositories:
+
+to save and quit from `vim`, hit `CTRL + C` and, type `:wq!` and press `ENTER`.
+
+![](https://i.imgur.com/nmU6rTi.png)
+![](https://i.imgur.com/94ummRo.png)
+
 Install kubelet, kubeadm and kubernetes-cni:
 
 ```
