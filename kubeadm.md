@@ -1,4 +1,9 @@
 ***
+* Creating a single master cluster with kubeadm
+  * https://kubernetes.io/docs/setup/independent/create-cluster-kubeadm/
+***
+kubeadm helps you bootstrap a **minimum viable Kubernetes cluster that conforms to best practices**. With kubeadm, your cluster should pass Kubernetes Conformance tests. Kubeadm also supports other cluster lifecycle functions, such as upgrades, downgrade, and managing bootstrap tokens.
+***
 ```
 kubeadm: easily bootstrap a secure Kubernetes cluster.
 
