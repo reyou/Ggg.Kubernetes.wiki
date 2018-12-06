@@ -1,4 +1,11 @@
-kubectl controls the Kubernetes cluster manager. 
+The most common operations can be done with the following kubectl commands:
+
+1. **kubectl get** - list resources
+1. **kubectl describe** - show detailed information about a resource
+1. **kubectl logs** - print the logs from a container in a pod
+1. **kubectl exec** - execute a command on a container in a pod
+
+kubectl controls the **Kubernetes cluster manager**. 
 
 ```
 kubectl controls the Kubernetes cluster manager. 
