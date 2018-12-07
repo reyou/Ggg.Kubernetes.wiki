@@ -1,3 +1,14 @@
+### Services and Labels
+https://kubernetes.io/docs/tutorials/kubernetes-basics/expose/expose-intro/#services-and-labels
+
+A **Service routes traffic across a set of Pods**. Services are the abstraction that allow pods to die and replicate in Kubernetes without impacting your application. Discovery and routing among dependent Pods (such as the frontend and backend components in an application) is handled by Kubernetes Services.
+
+![](https://d33wubrfki0l68.cloudfront.net/cc38b0f3c0fd94e66495e3a4198f2096cdecd3d5/ace10/docs/tutorials/kubernetes-basics/public/images/module_04_services.svg)
+
+A **Service** in Kubernetes is an **abstraction which defines a logical set of Pods** and a policy by which to access them. Services enable a **loose coupling between dependent Pods**. A Service is defined using YAML (preferred) or JSON, like all Kubernetes objects. The set of Pods targeted by a Service is usually determined by a LabelSelector (see below for why you might want a Service without including selector in the spec).
+
+Kubernetes **Pods are mortal**. Pods in fact have a lifecycle. When a worker node dies, the Pods running on the Node are also lost. A **ReplicationController** might then dynamically drive the cluster back to desired state via creation of new Pods to keep your application running.
+
 ### Node overview
 
 A node is a worker machine in Kubernetes and may be a VM or physical machine, depending on the cluster. Multiple Pods can run on one Node.
