@@ -1,3 +1,13 @@
+### Rolling updates overview
+
+Rolling updates allow the following actions:
+
+1. Promote an application from one environment to another (via container image updates)
+1. Rollback to previous versions
+1. Continuous Integration and Continuous Delivery of applications with zero downtime
+
+![](https://d33wubrfki0l68.cloudfront.net/678bcc3281bfcc588e87c73ffdc73c7a8380aca9/703a2/docs/tutorials/kubernetes-basics/public/images/module_06_rollingupdates2.svg)
+
 Users expect applications to be available all the time and developers are expected to deploy new versions of them several times a day. In Kubernetes this is done with **rolling updates**. Rolling updates allow Deployments' update to take place with zero downtime by incrementally updating Pods instances with new ones. The new Pods will be scheduled on Nodes with available resources.
 
 ### Scaling overview
