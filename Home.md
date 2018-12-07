@@ -1,3 +1,11 @@
+**Labels** are key/value pairs attached to objects and can be used in any number of ways:
+
+1. Designate objects for **development, test, and production**
+1. Embed version tags
+1. Classify an object using tags
+
+![](https://d33wubrfki0l68.cloudfront.net/b964c59cdc1979dd4e1904c25f43745564ef6bee/f3351/docs/tutorials/kubernetes-basics/public/images/module_04_labels.svg)
+
 ### Services and Labels
 https://kubernetes.io/docs/tutorials/kubernetes-basics/expose/expose-intro/#services-and-labels
 
