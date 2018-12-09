@@ -113,3 +113,11 @@ The event stream for an app can be routed to a file, or watched via realtime tai
 
 ### XII. Admin processes
 Run admin/management tasks as one-off processes
+
+The **process formation** is the array of processes that are used to do the app’s regular business (such as handling web requests) as it runs. Separately, developers will often wish to do **one-off administrative or maintenance tasks** for the app, such as:
+
+1. Running **database migrations** (e.g. manage.py migrate in Django, rake db:migrate in Rails).
+1. Running a console (also known as a REPL shell) to **run arbitrary code or inspect the app’s models against the live database**. Most languages provide a REPL by running the interpreter without any arguments (e.g. python or perl) or in some cases have a separate command (e.g. irb for Ruby, rails console for Rails).
+1. Running **one-time scripts committed into the app’s repo** (e.g. php scripts/fix_bad_records.php).
+1. One-off admin processes should be run in an identical environment as the regular long-running processes of the app. They run against a release, using the same codebase and config as any process run against that release. **Admin code must ship with application code to avoid synchronization issues**.
+
