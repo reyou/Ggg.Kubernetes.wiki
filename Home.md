@@ -1,3 +1,5 @@
+![](https://i.imgur.com/y67JSlB.png)
+
 ### Rolling updates overview
 
 Rolling updates allow the following actions:
