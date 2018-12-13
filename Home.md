@@ -1,3 +1,7 @@
+### Secrets and Configmaps
+
+![](https://i.imgur.com/8jkvOnq.png)
+
 ![](https://i.imgur.com/y67JSlB.png)
 
 ### Rolling updates overview
