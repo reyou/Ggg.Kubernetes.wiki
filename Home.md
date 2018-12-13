@@ -19,6 +19,8 @@ Rolling updates allow the following actions:
 
 Users expect applications to be available all the time and developers are expected to deploy new versions of them several times a day. In Kubernetes this is done with **rolling updates**. Rolling updates allow Deployments' update to take place with zero downtime by incrementally updating Pods instances with new ones. The new Pods will be scheduled on Nodes with available resources.
 
+![](https://i.imgur.com/KdNrijB.png)
+
 ### Scaling overview
 
 Scaling out a Deployment will ensure new Pods are created and scheduled to Nodes with available resources. Scaling will **increase the number of Pods to the new desired state**. Kubernetes also supports autoscaling of Pods, but it is outside of the scope of this tutorial. Scaling to zero is also possible, and it will terminate all Pods of the specified Deployment.
