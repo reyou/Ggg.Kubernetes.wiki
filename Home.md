@@ -57,6 +57,8 @@ Containers should only be scheduled together in a single Pod if they are tightly
 
 ![](https://d33wubrfki0l68.cloudfront.net/fe03f68d8ede9815184852ca2a4fd30325e5d15a/98064/docs/tutorials/kubernetes-basics/public/images/module_03_pods.svg)
 
+![](https://i.imgur.com/ZgOd0Ha.png)
+
 A Pod is a Kubernetes abstraction that represents a **group of one or more application containers** (such as Docker or rkt), and some shared resources for those containers. Those resources include:
 
 1. Shared storage, as Volumes
