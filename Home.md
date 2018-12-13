@@ -1,3 +1,6 @@
+**Services** are sets of pods with a network endpoint that can be used for **discovery and load balancing**. 
+**Ingresses** (permission to enter) are collections of rules for routing external HTTP(S) traffic to services.
+
 ### Secrets and Configmaps
 
 ![](https://i.imgur.com/8jkvOnq.png)
