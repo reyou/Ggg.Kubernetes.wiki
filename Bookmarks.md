@@ -1,6 +1,14 @@
+### console.cloud.google.com
 * https://console.cloud.google.com/compute
 * https://console.cloud.google.com/kubernetes
+
+### kubernetes.io
 * https://kubernetes.io/docs/reference/kubectl/cheatsheet/
+* https://kubernetes.io/docs/tutorials/online-training/overview/
+
+### github.com
 * https://github.com/udacity/ud615/tree/master/kubernetes
+
+### web
 * https://jwt.io/
 * https://en.wikipedia.org/wiki/Transport_Layer_Security
