@@ -83,6 +83,10 @@ Starting to serve on 127.0.0.1:8001
 
 * http://localhost:8001/
 * http://localhost:8001/api
+* http://localhost:8001/api/v1/nodes
+* http://localhost:8001/api/v1/namespaces/default/services
+* http://localhost:8001/api/v1/namespaces/default/pods
+* http://localhost:8001/api/v1/secrets
 
 ```
 {
