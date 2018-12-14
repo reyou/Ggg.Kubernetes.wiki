@@ -1,3 +1,21 @@
+Anything that the application would normally send to **STDOUT becomes logs for the container within the Pod**. We can retrieve these logs using the kubectl logs command:
+
+```
+$ kubectl logs $POD_NAME
+```
+
+We can execute commands directly on the container once the Pod is up and running. For this, we use the exec command and use the name of the Pod as a parameter. Let’s list the environment variables:
+
+```
+$ kubectl exec $POD_NAME env
+```
+
+Next let’s start a bash session in the Pod’s container:
+
+```
+$ kubectl exec -ti $POD_NAME bash
+```
+
 The most common operations can be done with the following kubectl commands:
 
 1. **kubectl get** - list resources
@@ -87,6 +105,7 @@ Starting to serve on 127.0.0.1:8001
 * http://localhost:8001/api/v1/services
 * http://localhost:8001/api/v1/pods
 * http://localhost:8001/api/v1/secrets
+* http://localhost:8001/logs/
 
 ```
 {
