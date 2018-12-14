@@ -15,3 +15,7 @@
 * https://conjure-up.io/
 * https://helm.sh/
 * https://jfrog.com/artifactory/
+* https://www.kubeflow.org/
+* https://prometheus.io/
+* https://rancher.com/
+* https://www.graylog.org/
