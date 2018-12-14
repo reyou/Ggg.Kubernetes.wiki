@@ -1,3 +1,24 @@
+If you need more information about your cluster, use the `cluster-info` subcommand. This will return the URL's of the most important components in your cluster.
+
+```
+$ kubectl cluster-info
+```
+```
+Kubernetes master is running at https://10.132.0.4:6443
+KubeDNS is running at https://10.132.0.4:6443/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
+
+To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
+```
+
+***
+You can display the events using the `kubectl get events` command. This command displays events in a specific namespace.
+
+```
+$ kubectl get events --namespace default
+$ kubectl describe pod last
+```
+***
+
 Kubernetes captures all output of your container (STDIN and STDOUT), and stores it internally. You can get the logs using the `kubectl logs` command.
 
 The `kubectl describe` command desribes a running resource. You need to supply the type of the resource as well as the name. And if it's running in a different namespace, supply the namespace as well.
