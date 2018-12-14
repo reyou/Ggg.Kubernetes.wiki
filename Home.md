@@ -1,3 +1,60 @@
+Use cases for StatefulSets are:
+
+* Deploying a clustered resource (e.g. Cassandra, Elasticsearch)
+* Applications that somehow depend on each other
+
+A **StatefulSet** manages the deployment and scaling of a set of Pods, and provides guarantees about the ordering and uniqueness of these Pods.
+
+StatefulSets are valuable for applications that require one or more of the following.
+
+* Stable, unique network identifiers.
+* Stable, persistent storage.
+* Ordered, graceful deployment and scaling.
+* Ordered, graceful deletion and termination.
+* Ordered, automated rolling updates.
+
+***
+Some typical uses of a DaemonSet are:
+
+1. running a cluster storage daemon, such as **glusterd and ceph** on each node.
+1. running a logs collection daemon on every node, such as **fluentd or logstash**.
+1. running a node monitoring daemon on every node, such as **Prometheus Node Exporter**, collectd, Datadog agent, New Relic agent, or Ganglia gmond.
+
+A **DaemonSet** ensures that all (or some) Nodes run a copy of a Pod. As nodes are added to the cluster, Pods are added to them. As nodes are removed from the cluster, those Pods are **garbage collected**. **Deleting a DaemonSet will clean up the Pods it created**.
+
+***
+A Job can also be used to run **multiple Pods in parallel**.
+
+A Job creates one or more Pods and ensures that a specified number of them successfully terminate.
+As Pods successfully complete, the Job tracks the successful completions. When a specified number of successful completions is reached, the Job itself is complete. **Deleting a Job will cleanup the Pods it created**.
+
+A simple case is to create one Job object in order to reliably run one Pod to completion. The Job object will start a new Pod if the first Pod fails or is deleted (for example due to a node hardware failure or a node reboot).
+
+***
+It is not necessary to use multiple namespaces just to separate slightly different resources, such as different versions of the same software: **use labels to distinguish resources within the same namespace**.
+
+Namespaces provide a scope for names. **Names of resources need to be unique within a namespace**, but not across namespaces. Namespaces are a way to **divide cluster resources between multiple users** (via resource quota).
+
+The set of Pods targeted by a Service is (usually) determined by a **Label Selector**. 
+
+***
+You can use Deployments to orchestrate Pod creation, upgrades, and deletion. The Deployment manages the ReplicaSet accordingly.
+
+While **ReplicaSets** can be used independently, today it’s mainly used by Deployments as a mechanism to orchestrate Pod creation, deletion and updates. When you use Deployments you don’t have to worry about managing the ReplicaSets that they create. **Deployments own and manage their ReplicaSets**. This actually means that **you may never need to manipulate ReplicaSet objects**: **use a Deployment instead**, and define your application in the spec section.
+
+**Replicated Pods** are usually **created and managed as a group by an abstraction called a Controller**. 
+
+***
+## Kubernetes Master
+The Kubernetes Control Plane consists of a collection of processes running on your cluster:
+
+* The Kubernetes Master is a collection of three processes that run on a single node in your cluster, which is designated as the master node. Those processes are: **kube-apiserver**, **kube-controller-manager** and **kube-scheduler**.
+* Each individual non-master node in your cluster runs two processes:
+  * **kubelet**, which communicates with the Kubernetes Master.
+  * **kube-proxy**, a network proxy which reflects Kubernetes networking services on each node.
+
+***
+
 With the top command you can display **resource usage of nodes and pods within a namespace**
 
 ```
