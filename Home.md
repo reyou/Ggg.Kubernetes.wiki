@@ -1,3 +1,11 @@
+With the top command you can display **resource usage of nodes and pods within a namespace**
+
+```
+# Show metrics for a given pod and its containers
+$ kubectl top pod POD_NAME --containers               
+```
+
+***
 If you need more information about your cluster, use the `cluster-info` subcommand. This will return the URL's of the most important components in your cluster.
 
 ```
