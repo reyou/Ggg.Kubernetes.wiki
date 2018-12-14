@@ -1,3 +1,41 @@
+Kubernetes captures all output of your container (STDIN and STDOUT), and stores it internally. You can get the logs using the `kubectl logs` command.
+
+The `kubectl describe` command desribes a running resource. You need to supply the type of the resource as well as the name. And if it's running in a different namespace, supply the namespace as well.
+```
+$ kubectl get pods --namespace production
+```
+```
+NAME                        READY   STATUS    RESTARTS   AGE
+webserver-65cd4b4c9-vrwzn   2/2     Running   0          4m31s
+```
+```
+$ kubectl describe pod webserver-65cd4b4c9-vrwzn --namespace production
+$ kubectl logs webserver --all-containers=true  
+```
+
+```
+$ kubectl describe pod nginx
+```
+
+To inspect running resources, you can use the `kubectl get` command. This will return all resources of the type you're supplying.
+
+```
+$ kubectl get pods
+$ kubectl get pods --all-namespaces
+$ kubectl get pods --namespace kube-system
+$ kubectl get node kubernetes
+```
+
+Note that your **cluster consists of multiple namespaces**. By default, a cluster contains the **default namespaces** and the **kube-system** namespace.
+
+Let's take a look at which resources are available on Kubernetes. For this, kubectl has a built-in explain command.
+
+```
+$ kubectl explain
+```
+
+*** 
+
 Removing all resources defined in a Kubernetes definition can be easily done with:
 
 ```
