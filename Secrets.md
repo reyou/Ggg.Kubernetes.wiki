@@ -6,6 +6,7 @@ kind: Secret
 metadata:
   name: mysecret
 data:
+  mysecret: CHANGEME
 ```
 
 Note that when using a definition file, the values will already have to be base64 encoded
