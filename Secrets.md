@@ -1,0 +1,48 @@
+### Sample (secret.yml)
+```
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: mysecret
+data:
+```
+
+Note that when using a definition file, the values will already have to be base64 encoded
+
+To encode a string as base64, run
+
+```
+$ echo -n "yourvalue" |base64
+```
+
+**The -n flag is important as it makes sure a newline isn't encoded along with your value**. Newlines in passwords can prevent applications from authenticating.
+
+Like other resources, secrets can be defined using YAML or JSON files.
+
+The command to create a secret from a definition file is the same as any other resource, namely
+
+```
+$ kubectl create -f yourdefinition.yml
+```
+
+In order to create a secret from a text file, you can run the following.
+```
+$ echo -n "yourvalue" > ./secret.txt
+$ kubectl create secret generic secretname --from-file=./secret.txt
+```
+```
+$ echo -n "MyPassword1!" > ./password.txt
+$ kubectl create secret generic gggpassword --from-file=./password.txt
+```
+This creates a generic secret named secretname and automatically encodes the value as base64
+
+
+
+Secrets are **resources containing keys with base64 encoded values**.
+These values can be exposed to pods as environment variables or mounted as files.
+
+* https://instruqt.com/public/tracks/secrets-in-kubernetes  
+
+Secrets are a Kubernetes resource where you can store sensitive key value pairs. **These can be exposed to a pod as an environment variable or mounted as a file**, like **configmaps**, while obfuscating its contents within the cluster.
+
