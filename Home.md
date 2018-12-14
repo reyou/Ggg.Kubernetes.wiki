@@ -1,3 +1,10 @@
+### Local Kubernetes development with LXD
+* https://kubernetes.io/docs/getting-started-guides/ubuntu/local/  
+
+The purpose of using LXD on a local machine is to emulate the same deployment that a user would use in a cloud or bare metal. Each node is treated as a machine, with the same characteristics as production. **Each node is a separate container, which runs Docker containers and kubectl inside** (see Cluster Intro for more info).
+
+***
+
 **Services** are sets of pods with a network endpoint that can be used for **discovery and load balancing**. 
 **Ingresses** (permission to enter) are collections of rules for routing external HTTP(S) traffic to services.
 
