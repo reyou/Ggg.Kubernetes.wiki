@@ -1,4 +1,7 @@
-Anything that the application would normally send to **STDOUT becomes logs for the container within the Pod**. We can retrieve these logs using the kubectl logs command:
+* https://kubernetes.io/docs/reference/kubectl/overview/#custom-columns],
+
+Anything that the application would normally send to **STDOUT becomes logs for the container within the Pod**. We can 
+retrieve these logs using the kubectl logs command:
 
 ```
 $ kubectl logs $POD_NAME
@@ -93,7 +96,7 @@ Use "kubectl <command> --help" for more information about a given command.
 Use "kubectl options" for a list of global command-line options (applies to all commands).
 ```
 
-### kubectl proxy
+### $ kubectl proxy
 ```
 $ kubectl proxy
 ```
@@ -189,7 +192,8 @@ Starting to serve on 127.0.0.1:8001
 ```
 
 ***
-### kubectl api-resources
+
+### $ kubectl api-resources
 
 ```
 NAME                              SHORTNAMES   APIGROUP                       NAMESPACED   KIND
