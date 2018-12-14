@@ -1,3 +1,28 @@
+Just like configmaps, secrets can be exposed as either environment variables or files.
+
+To specify a regular environment variable, a deployment definition would contain the env key.
+
+```
+containers:
+- name: envcontainer
+  env:
+  - name: VARIABLE
+    value: value
+```
+
+To expose the value from a secret as an environment variable, you can refer to a key of a secretKeyRef instead of hardcoding the value.
+
+```
+containers:
+- name: envcontainer
+  env:
+  - name: VARIABLE
+    valueFrom:
+    secretKeyRef:
+      name: mysecretname
+      key: keyfromsecret
+```
+
 ### Sample (secret.yml)
 ```
 ---
