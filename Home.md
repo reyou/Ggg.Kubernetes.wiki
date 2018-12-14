@@ -1,3 +1,105 @@
+Removing all resources defined in a Kubernetes definition can be easily done with:
+
+```
+$ kubectl delete -f <file>
+$ kubectl delete -f nginx.yml
+```
+
+This will remove all resources present in the definition(s).
+
+***
+
+Instead of opening the file yourself and applying the changes, you can also use:
+
+```
+$ kubectl edit pod/<name>
+$ kubectl edit pod/nginx 
+$ CTRL + C
+$ wq! #for saving file
+```
+
+This **can be used for any Kubernetes resource** by replacing pod with the resource type.
+
+***
+
+You can **submit definitions** to the Kubernetes API with **kubectl**:
+
+```
+kubectl create -f <file>
+kubectl create -f nginx.yml
+```
+
+This will tell Kubernetes to create the desired state described in the definition file.
+
+You can create a single file at a time, or all files in a directory at once.
+
+```
+kubectl create -f <directory>
+```
+
+***
+
+#### simple pod definition file (nginx.yml)
+
+```
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx
+  labels:
+    name: nginx
+spec:
+  containers:
+  - name: nginx
+    image: nginx:1.12-alpine
+    ports:
+    - containerPort: 80
+```
+
+The simplest pod definition describes the **deployment of a single container**.
+
+Pods are the **atomic unit on the Kubernetes platform**. When you create a Deployment on Kubernetes, that Deployment creates Pods with containers inside them.
+
+Each Pod is tied to the Node where it is scheduled, and remains there until termination or deletion.
+
+***
+
+You interact with Kubernetes objects by submitting a **definition**. This **definition is a declaration of a desired state**.
+**Desired state is a very important concept** in the Kubernetes model.
+
+Many things present a desired state to the system, and it is **Kubernetes' responsibility to make sure that the current state matches the desired state**.
+
+For example, when you create a Pod, you declare that you want the containers in it to be running.
+
+If the containers happen to not be running (e.g. program failure, etc.), **Kubernetes will continue to (re-)create them** for you in order to drive them to the desired state.
+
+This process continues **until the Pod is deleted**.
+
+*** 
+
+When you want to stop your application, **you need to remove it from the Kubernetes cluster**.
+Removing the **deployment will also destroy any underlying containers**.
+You can delete the deployment using the Kubernetes command line tool, kubectl:
+```
+$ kubectl delete deployment <name>
+```
+***
+
+* https://instruqt.com/public/tracks/deploying-an-app-on-kubernetes/challenges/run-an-application/notes  
+
+The **Deployment instructs Kubernetes how to create and update instances of your application**.
+Once you've created a Deployment, the Kubernetes master **schedules the Pods on the individual Nodes in the cluster**.
+
+When you create a Deployment, **you'll need to specify the container image** for your application and the number of **replicas that you want to run**.
+
+You can create and manage a Deployment by using the Kubernetes command line interface, Kubectl.
+
+```
+kubectl run <name> --image=<container-image> --port=<container-port>
+```
+Kubectl uses the Kubernetes API to interact with the cluster.
+
 ### Local Kubernetes development with LXD
 * https://kubernetes.io/docs/getting-started-guides/ubuntu/local/  
 
