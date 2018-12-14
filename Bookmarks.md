@@ -22,3 +22,6 @@
 * https://prometheus.io/
 * https://rancher.com/
 * https://www.graylog.org/
+
+### education
+* https://instruqt.com/public/topics/getting-started-with-kubernetes
