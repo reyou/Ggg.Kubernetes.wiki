@@ -5,6 +5,8 @@
 ### kubernetes.io
 * https://kubernetes.io/docs/reference/kubectl/cheatsheet/
 * https://kubernetes.io/docs/tutorials/online-training/overview/
+* Title:	Local Kubernetes development with LXD - Kubernetes
+  * Url:	https://kubernetes.io/docs/getting-started-guides/ubuntu/local/
 
 ### github.com
 * https://github.com/udacity/ud615/tree/master/kubernetes
