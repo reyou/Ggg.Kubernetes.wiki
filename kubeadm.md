@@ -1,3 +1,24 @@
+**Using Kubectl, it's possible to deploy pods**. Commands are always issued for the Master with each node only responsible for executing the workloads.
+
+The command below create a Pod based on the Docker Image katacoda/docker-http-server.
+
+```
+$ kubectl run http --image=katacoda/docker-http-server:latest --replicas=1
+```
+
+The status of the Pod creation can be viewed using 
+
+```
+$ kubectl get pods
+```
+
+Once running, you can see the Docker Container running on the node.
+```
+$ docker ps | grep docker-http-server
+```
+
+*** 
+
 **The Container Network Interface** (CNI) defines **how the different nodes and their workloads should communicate**. 
 * https://kubernetes.io/docs/admin/addons/
 
