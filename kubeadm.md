@@ -10,11 +10,16 @@ The status of the Pod creation can be viewed using
 
 ```
 $ kubectl get pods
+
+NAME                    READY     STATUS              RESTARTS   AGE
+http-78d6f56d77-9qkpq   0/1       ContainerCreating   0          2s
 ```
 
 Once running, you can see the Docker Container running on the node.
 ```
 $ docker ps | grep docker-http-server
+
+dc91163fd17e        katacoda/docker-http-server@sha256:76dc8a47fd019f80f2a3163aba789faf55b41b2fb06397653610c754cb12d3ee "/app"                   25 seconds ago      Up 24 seconds                           k8s_http_http-78d6f56d77-9qkpq_default_bb142f0a-0490-11e9-b364-0242ac11000b_0
 ```
 
 *** 
