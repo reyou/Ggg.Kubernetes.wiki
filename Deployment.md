@@ -4,6 +4,7 @@
 ### Create Deployment
 One of the most common Kubernetes object is the **deployment object**. The deployment object defines the container spec required, along with the name and labels used by other parts of Kubernetes to discover and connect to the application.
 
+**The manifests should be kept under source control and used to ensure that the configuration in production matches the configuration in source control**.
 ```
 apiVersion: extensions/v1beta1
 kind: Deployment
