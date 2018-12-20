@@ -1,6 +1,7 @@
 * Title:	Kubernetes Deployment Builder
   * Url:	https://static.brandonpotter.com/kubernetes/DeploymentBuilder.html
 
+### Create Deployment
 One of the most common Kubernetes object is the **deployment object**. The deployment object defines the container spec required, along with the name and labels used by other parts of Kubernetes to discover and connect to the application.
 
 ```
@@ -96,3 +97,45 @@ $ curl host01:30080
 <h1>This request was processed by host: webapp1-6c66d9cb4f-7md2k</h1>
 ```
 
+### Scale Deployment
+
+Update the `deployment.yaml` file to increase the number of instances running. For example, the file should look like this:
+```
+replicas: 4
+```
+Updates to existing definitions are applied using **kubectl apply**. To scale the number of replicas, deploy the updated YAML file using 
+
+```
+$ kubectl apply -f deployment.yaml
+```
+
+Instantly, the desired state of our cluster has been updated, viewable with 
+
+```
+$ kubectl get deployment
+
+NAME      DESIRED   CURRENT   UP-TO-DATE   AVAILABLE   AGE
+webapp1   4         4         4            4           9m
+```
+
+Additional Pods will be scheduled to match the request. 
+```
+$ kubectl get pods
+
+NAME                       READY     STATUS    RESTARTS   AGE
+webapp1-6c66d9cb4f-5fqqz   1/1       Running   0          12s
+webapp1-6c66d9cb4f-7md2k   1/1       Running   0          9m
+webapp1-6c66d9cb4f-qckkk   1/1       Running   0          12s
+webapp1-6c66d9cb4f-z2m5h   1/1       Running   0          12s
+```
+
+As all the Pods have the same label selector, **they'll be load balanced behind the Service NodePort deployed**.
+
+Issuing requests to the port will result in different containers processing the request 
+```
+$ curl host01:30080
+<h1>This request was processed by host: webapp1-6c66d9cb4f-5fqqz</h1>
+
+$ curl host01:30080
+<h1>This request was processed by host: webapp1-6c66d9cb4f-z2m5h</h1>
+```
