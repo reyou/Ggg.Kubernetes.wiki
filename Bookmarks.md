@@ -12,6 +12,7 @@
 * https://github.com/udacity/ud615/tree/master/kubernetes
 
 ### web
+* https://codebeautify.org/yaml-to-json-xml-csv
 * https://conjure-up.io/
 * https://docs.conjure-up.io/devel/en/user-manual#users-of-lxd
 * https://microk8s.io/
