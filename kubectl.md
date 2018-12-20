@@ -1,3 +1,71 @@
+### Scale Containers
+Scaling the deployment will request Kubernetes to launch additional Pods. **These Pods will then automatically be load balanced using the exposed Service**.
+
+The command kubectl scale allows us to adjust the number of Pods running for a particular deployment or replication controller.
+```
+$ kubectl scale --replicas=3 deployment http
+```
+Listing all the pods, you should see three running for the http deployment 
+```
+$ kubectl get pods
+
+NAME                           READY     STATUS              RESTARTS   AGE
+http-7b77c4cd66-5hf6l          0/1       ContainerCreating   0          4s
+http-7b77c4cd66-8h4nd          1/1       Running             0          4s
+http-7b77c4cd66-xbgxq          1/1       Running             0          17m
+httpexposed-5c4cf8b7d8-g6j2q   1/1       Running             0          8m
+```
+
+**Once each Pod starts it will be added to the load balancer service**. By describing the service you can view the endpoint and the associated Pods which are included.
+```
+$ kubectl describe svc http
+```
+Making requests to the service will request in different nodes processing the request.
+```
+$ curl http://172.17.0.19:8000
+```
+
+Kubectl run_ is **similar to docker run** but at a **cluster level**.
+
+The format of the command is `kubectl run <name of deployment> <properties>`
+
+The following command will launch a deployment called http which will start a container based on the Docker Image `katacoda/docker-http-server:latest`.
+```
+$ kubectl run http --image=katacoda/docker-http-server:latest --replicas=1
+```
+
+Use the command command to **create a second http service** exposed on port 8001.
+```
+$ kubectl run httpexposed --image=katacoda/docker-http-server:latest --replicas=1 --port=80 --hostport=8001
+```
+
+Under the covers, this exposes the Pod via Docker Port Mapping. As a result, you will not see the service listed using 
+```
+$ kubectl get svc
+```
+
+You can then use kubectl to view the status of the deployments
+```
+$ kubectl get deployments
+```
+
+To find out what Kubernetes created you can describe the deployment process.
+```
+$ kubectl describe deployment http
+```
+The description includes **how many replicas are available**, **labels specified** and the **events associated with the deployment**. These events will highlight any problems and errors that might have occurred.
+
+Use the following command to **expose the container port 80 on the host 8000** binding to the external-ip of the host.  
+Host: 8000 > Container: 80
+```
+$ kubectl expose deployment http --external-ip="172.17.0.19" --port=8000 --target-port=80
+```
+You will then be able to ping the host and see the result from the HTTP service.
+```
+$ curl http://172.17.0.19:8000
+```
+***
+
 * https://kubernetes.io/docs/reference/kubectl/overview/#custom-columns],
 
 Anything that the application would normally send to **STDOUT becomes logs for the container within the Pod**. We can 
