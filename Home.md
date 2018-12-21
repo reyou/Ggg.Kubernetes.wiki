@@ -275,19 +275,7 @@ Running multiple instances of an application will require a way to distribute th
 
 ![](https://d33wubrfki0l68.cloudfront.net/b964c59cdc1979dd4e1904c25f43745564ef6bee/f3351/docs/tutorials/kubernetes-basics/public/images/module_04_labels.svg)
 
-### Services and Labels
-* https://kubernetes.io/docs/tutorials/kubernetes-basics/expose/expose-intro/#services-and-labels
-* http://kubernetes.io/docs/user-guide/services/
 
-A **Service routes traffic across a set of Pods**. Services are the abstraction that allow pods to die and replicate in Kubernetes without impacting your application. Discovery and routing among dependent Pods (such as the frontend and backend components in an application) is handled by Kubernetes Services.
-
-![](https://d33wubrfki0l68.cloudfront.net/cc38b0f3c0fd94e66495e3a4198f2096cdecd3d5/ace10/docs/tutorials/kubernetes-basics/public/images/module_04_services.svg)
-
-A **Service** in Kubernetes is an **abstraction which defines a logical set of Pods** and a policy by which to access them. Services enable a **loose coupling between dependent Pods**. A Service is defined using YAML (preferred) or JSON, like all Kubernetes objects. The set of Pods targeted by a Service is usually determined by a LabelSelector (see below for why you might want a Service without including selector in the spec).
-
-Kubernetes **Pods are mortal**. Pods in fact have a lifecycle. When a worker node dies, the Pods running on the Node are also lost. A **ReplicationController** might then dynamically drive the cluster back to desired state via creation of new Pods to keep your application running.
-
-![](https://i.imgur.com/UsIivNU.png)
 
 ### Node overview
 
@@ -299,25 +287,7 @@ A Pod always runs on a Node. A Node is a worker machine in Kubernetes and may be
 
 Containers should only be scheduled together in a single Pod if they are tightly coupled and need to share resources such as disk.
 
-### pods
-
-![](https://d33wubrfki0l68.cloudfront.net/fe03f68d8ede9815184852ca2a4fd30325e5d15a/98064/docs/tutorials/kubernetes-basics/public/images/module_03_pods.svg)
-
-![](https://i.imgur.com/ZgOd0Ha.png)
-
-A Pod is a Kubernetes abstraction that represents a **group of one or more application containers** (such as Docker or rkt), and some shared resources for those containers. Those resources include:
-
-1. Shared storage, as Volumes
-1. Networking, as a unique cluster IP address
-1. Information about how to run each container, such as the container image version or specific ports to use
-
-a Pod might include both the container with your Node.js app as well as a different container that feeds the data to be published by the Node.js webserver. The containers in a Pod share an IP Address and port space, are always co-located and co-scheduled, and run in a shared context on the same Node.
-
-**Pods are the atomic unit on the Kubernetes platform**. When we create a Deployment on Kubernetes, that Deployment creates Pods with containers inside them (as opposed to creating containers directly). Each Pod is tied to the Node where it is scheduled, and remains there until termination (according to restart policy) or deletion. In case of a Node failure, identical Pods are scheduled on other available Nodes in the cluster.
-
-The kubectl command **can create a proxy that will forward communications into the cluster-wide**, private network. The proxy can be terminated by pressing control-C and won't show any output while its running.
-
-**Pods** that are running inside Kubernetes are running on a private, isolated network. By default they are **visible from other pods and services within the same kubernetes cluster**, but not outside that network. When we use kubectl, we're interacting through an API endpoint to communicate with our application.
+##
 
 ### Deploying your first app on Kubernetes
 
