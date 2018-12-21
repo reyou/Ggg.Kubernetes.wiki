@@ -4,6 +4,12 @@
 * Title:	Overview of Replication Controllers
   * Url:	https://coreos.com/kubernetes/docs/latest/replication-controller.html
 
+
+**When a replication controller is deleted, the pods matching its label query aren't terminated**. There are two reasons for this: 
+
+1. First, the pods **may still be in active rotation for a service**. 
+2. Second, **another replication controller may have an overlapping label** query and will continue to utilize the pods.
+
 To execute a **rolling deployment without downtime** you need **three Kubernetes objects**: 
 1. a service and two replication controllers, 
 2. one for version 1 and one for version 2.
