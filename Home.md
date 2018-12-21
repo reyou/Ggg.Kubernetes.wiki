@@ -1,3 +1,18 @@
+### ReplicationController - Kubernetes
+* Url:	https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller/
+
+* Title:	Overview of Replication Controllers
+  * Url:	https://coreos.com/kubernetes/docs/latest/replication-controller.html
+
+Replication controllers are "cheap" and you can have many of them configured in your cluster.
+
+A Kubernetes **service deployment has, at least, two parts**. A **replication controller and a service**.
+
+The **replication controller defines how many instances should be running, the Docker Image to use, and a name to identify the service**. Additional options can be utilized for configuration and discovery. It is a **YAML definition**.
+
+A replication controller (RC) is a **supervisor for long-running pods**. An RC will launch a specified number of pods called replicas and makes sure that they keep running, for example when a node fails or something inside of a pod, that is, in one of its containers goes wrong.
+
+***
 Use cases for StatefulSets are:
 
 * Deploying a clustered resource (e.g. Cassandra, Elasticsearch)
