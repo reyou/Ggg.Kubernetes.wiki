@@ -4,6 +4,9 @@
 * Title:	Overview of Replication Controllers
   * Url:	https://coreos.com/kubernetes/docs/latest/replication-controller.html
 
+Each replication controller has a desired state that is managed by the application deployer.   
+For example, if you increase the desired instance count from 3 to 4, the replication controller would see that one new instance needs to be created and **launch it somewhere on the cluster**. 
+
 Replication controllers are "cheap" and you can have many of them configured in your cluster.
 
 A Kubernetes **service deployment has, at least, two parts**. A **replication controller and a service**.
