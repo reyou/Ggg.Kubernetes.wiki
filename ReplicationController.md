@@ -1,0 +1,21 @@
+### ReplicationController - Kubernetes
+* Url:	https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller/
+
+* Title:	Overview of Replication Controllers
+  * Url:	https://coreos.com/kubernetes/docs/latest/replication-controller.html
+
+Like all Kubernetes features, the replication controller makes use of **label queries to inspect only the pods** that it is responsible for. For example, a "**frontend webapp**" replication controller might be responsible for all pods matching the labels `app=webapp` and `role=frontend`. The pod template should contain these labels in order for the replication controller to manage the pods that it creates.
+
+![](https://coreos.com/kubernetes/docs/latest/img/controller.svg)
+
+Each replication controller has a desired state that is managed by the application deployer.   
+For example, if you increase the desired instance count from 3 to 4, the replication controller would see that one new instance needs to be created and **launch it somewhere on the cluster**. 
+
+Replication controllers are "cheap" and you can have many of them configured in your cluster.
+
+A Kubernetes **service deployment has, at least, two parts**. A **replication controller and a service**.
+
+The **replication controller defines how many instances should be running, the Docker Image to use, and a name to identify the service**. Additional options can be utilized for configuration and discovery. It is a **YAML definition**.
+
+A replication controller (RC) is a **supervisor for long-running pods**. An RC will launch a specified number of pods called replicas and makes sure that they keep running, for example when a node fails or something inside of a pod, that is, in one of its containers goes wrong.
+
