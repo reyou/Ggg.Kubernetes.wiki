@@ -1,3 +1,19 @@
+### Services and Labels
+* https://kubernetes.io/docs/tutorials/kubernetes-basics/expose/expose-intro/#services-and-labels
+* http://kubernetes.io/docs/user-guide/services/
+
+A **Service routes traffic across a set of Pods**. Services are the abstraction that allow pods to die and replicate in Kubernetes without impacting your application. Discovery and routing among dependent Pods (such as the frontend and backend components in an application) is handled by Kubernetes Services.
+
+![](https://d33wubrfki0l68.cloudfront.net/cc38b0f3c0fd94e66495e3a4198f2096cdecd3d5/ace10/docs/tutorials/kubernetes-basics/public/images/module_04_services.svg)
+
+![](https://camo.githubusercontent.com/f255e9ce2e75a9f834fb16fb3be442c9d11d127e/68747470733a2f2f636f72656f732e636f6d2f6b756265726e657465732f646f63732f6c61746573742f696d672f726f6c6c696e672d6465706c6f792e7376673f73616e6974697a653d74727565)
+
+A **Service** in Kubernetes is an **abstraction which defines a logical set of Pods** and a policy by which to access them. Services enable a **loose coupling between dependent Pods**. A Service is defined using YAML (preferred) or JSON, like all Kubernetes objects. The set of Pods targeted by a Service is usually determined by a LabelSelector (see below for why you might want a Service without including selector in the spec).
+
+Kubernetes **Pods are mortal**. Pods in fact have a lifecycle. When a worker node dies, the Pods running on the Node are also lost. A **ReplicationController** might then dynamically drive the cluster back to desired state via creation of new Pods to keep your application running.
+
+![](https://i.imgur.com/UsIivNU.png)
+
 The easiest way to create a Service and expose an app is by using kubectl expose. For example
 
 ```
