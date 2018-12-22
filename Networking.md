@@ -1,5 +1,49 @@
 ***
+### Ingress
+
+* Title:	Kubernetes NodePort vs LoadBalancer vs Ingress? When should I use what?
+  * Url:	https://medium.com/google-cloud/kubernetes-nodeport-vs-loadbalancer-vs-ingress-when-should-i-use-what-922f010849e0
+
+Ingress is actually **NOT a type of service**. Instead, it sits in front of multiple services and act as a “**smart router**” or **entrypoint into your cluster**.
+
+You can do a lot of different things with an Ingress, and there are many types of Ingress controllers that have different capabilities.
+
+![](https://cdn-images-1.medium.com/max/800/1*KIVa4hUVZxg-8Ncabo8pdg.png)
+
+```
+apiVersion: extensions/v1beta1
+kind: Ingress
+metadata:
+  name: my-ingress
+spec:
+  backend:
+    serviceName: other
+    servicePort: 8080
+  rules:
+  - host: foo.mydomain.com
+    http:
+      paths:
+      - backend:
+          serviceName: foo
+          servicePort: 8080
+  - host: mydomain.com
+    http:
+      paths:
+      - path: /bar/*
+        backend:
+          serviceName: bar
+          servicePort: 8080
+```
+
+***
 ### NodePort
+
+* Title:	Kubernetes NodePort vs LoadBalancer vs Ingress? When should I use what?
+  * Url:	https://medium.com/google-cloud/kubernetes-nodeport-vs-loadbalancer-vs-ingress-when-should-i-use-what-922f010849e0
+
+A **NodePort service is the most primitive way to get external traffic directly to your service**. NodePort, as the name implies, **opens a specific port on all the Nodes (the VMs)**, and any traffic that is sent to this port is forwarded to the service.
+
+![](https://cdn-images-1.medium.com/max/800/1*CdyUtG-8CfGu2oFC5s0KwA.png)
 
 While TargetPort and ClusterIP make it available to inside the cluster, the **NodePort exposes the service on each Node’s IP via the defined static port**. No matter which Node within the cluster is accessed, the service will be reachable based on the port number defined.
 
@@ -38,6 +82,31 @@ spec:
         ports:
         - containerPort: 80
 ---
+```
+```
+master $ kubectl get svc
+
+NAME                               TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+kubernetes                         ClusterIP   10.96.0.1        <none>        443/TCP        34mwebapp1-clusterip-svc              ClusterIP   10.109.148.137   <none>        80/TCP         24m
+webapp1-clusterip-targetport-svc   ClusterIP   10.103.149.213   <none>        8080/TCP       14m
+webapp1-nodeport-svc               NodePort    10.110.218.232   <none>        80:30080/TCP   6m
+```
+```
+master $ kubectl describe svc/webapp1-nodeport-svc
+
+Name:                     webapp1-nodeport-svc
+Namespace:                default
+Labels:                   app=webapp1-nodeport
+Annotations:              kubectl.kubernetes.io/last-applied-configuration={"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"labels":{"app":"webapp1-nodeport"},"name":"webapp1-nodeport-svc","namespace":"default...
+Selector:                 app=webapp1-nodeportType:                     NodePort
+IP:                       10.110.218.232
+Port:                     <unset>  80/TCP
+TargetPort:               80/TCP
+NodePort:                 <unset>  30080/TCP
+Endpoints:                10.32.0.8:80,10.32.0.9:80
+Session Affinity:         None
+External Traffic Policy:  Cluster
+Events:                   <none>
 ```
 
 ***
