@@ -1,4 +1,60 @@
 ***
+### Load Balancer
+
+When a service requests a Load Balancer, the provider will allocate one from the 10.10.0.0/26 range defined in the configuration.
+
+```
+master $ cat loadbalancer.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: webapp1-loadbalancer-svc
+  labels:
+    app: webapp1-loadbalancer
+spec:
+  type: LoadBalancer
+  ports:
+  - port: 80
+  selector:
+    app: webapp1-loadbalancer
+---
+apiVersion: extensions/v1beta1
+kind: Deployment
+metadata:
+  name: webapp1-loadbalancer-deployment
+spec:
+  replicas: 2
+  template:
+    metadata:
+      labels:
+        app: webapp1-loadbalancer
+    spec:
+      containers:
+      - name: webapp1-loadbalancer-pod
+        image: katacoda/docker-http-server:latest
+        ports:
+        - containerPort: 80
+---
+```
+```
+master $ kubectl get svc
+
+NAME                               TYPE           CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+kubernetes                         ClusterIP      10.96.0.1        <none>        443/TCP        4m
+webapp1-clusterip-svc              ClusterIP      10.109.193.221   <none>        80/TCP         3m
+webapp1-clusterip-targetport-svc   ClusterIP      10.105.82.62     <none>        8080/TCP       3m
+webapp1-externalip-svc             ClusterIP      10.104.0.143     172.17.0.31   80/TCP         2m
+webapp1-loadbalancer-svc           LoadBalancer   10.96.109.167    10.10.0.1     80:30130/TCP   47s
+webapp1-nodeport-svc               NodePort       10.106.35.240    <none>        80:30080/TCP   3m
+```
+
+The service **can now be accessed via the IP address assigned**, in this case from the 10.10.0.0/26 range.
+
+***
+### External IPs
+Another approach to making a service available outside of the cluster is via External IP addresses.
+
+***
 ### Ingress
 
 * Title:	Kubernetes NodePort vs LoadBalancer vs Ingress? When should I use what?
