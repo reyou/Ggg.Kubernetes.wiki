@@ -1,4 +1,101 @@
+***
+### NodePort
 
+While TargetPort and ClusterIP make it available to inside the cluster, the **NodePort exposes the service on each Node’s IP via the defined static port**. No matter which Node within the cluster is accessed, the service will be reachable based on the port number defined.
+
+When viewing the service definition, **notice the additional type and NodePort property** defined cat nodeport.yaml
+
+```
+master $ cat nodeport.yaml
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: webapp1-nodeport-svc
+  labels:
+    app: webapp1-nodeport
+spec:
+  type: NodePort
+  ports:
+  - port: 80
+    nodePort: 30080  
+  selector: 
+    app: webapp1-nodeport
+---
+apiVersion: extensions/v1beta1
+kind: Deployment
+metadata:
+  name: webapp1-nodeport-deployment
+spec:
+  replicas: 2
+  template:    metadata:
+      labels:
+        app: webapp1-nodeport
+    spec:
+      containers:
+      - name: webapp1-nodeport-pod
+        image: katacoda/docker-http-server:latest
+        ports:
+        - containerPort: 80
+---
+```
+
+***
+### Target Ports
+
+Target ports allows us to **separate the port the service is available on from the port the application is listening on**. TargetPort is the **Port which the application is configured to listen on**. Port is how the application will be accessed from the outside.
+
+```
+master $ cat clusterip-target.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: webapp1-clusterip-targetport-svc
+  labels:
+    app: webapp1-clusterip-targetport
+spec:
+  ports:
+  - port: 8080
+    targetPort: 80
+  selector:
+    app: webapp1-clusterip-targetport
+---
+apiVersion: extensions/v1beta1
+kind: Deployment
+metadata:
+  name: webapp1-clusterip-targetport-deployment
+spec:
+  replicas: 2
+  template:
+    metadata:
+      labels:
+        app: webapp1-clusterip-targetport
+    spec:
+      containers:
+      - name: webapp1-clusterip-targetport-pod
+        image: katacoda/docker-http-server:latest
+        ports:
+        - containerPort: 80
+---
+```
+
+See target port below:
+
+```
+master $ kubectl describe svc/webapp1-clusterip-targetport-svc
+Name:              webapp1-clusterip-targetport-svc
+Namespace:         default
+Labels:            app=webapp1-clusterip-targetport
+Annotations:       kubectl.kubernetes.io/last-applied-configuration={"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"labels":{"app":"webapp1-clusterip-targetport"},"name":"webapp1-clusterip-targetport-s...
+Selector:          app=webapp1-clusterip-targetport
+Type:              ClusterIP
+IP:                10.103.149.213
+Port:              <unset>  8080/TCP
+TargetPort:        80/TCP
+Endpoints:         10.32.0.6:80,10.32.0.7:80
+Session Affinity:  None
+Events:            <none>
+```
 
 ***
 
