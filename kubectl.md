@@ -1,3 +1,27 @@
+### $ kubectl get all
+
+```
+$ kubectl get all
+
+NAME                                               READY     STATUS    RESTARTS   AGE
+pod/mollified-zebra-redis-master-0                 0/1       Pending   0          2m
+pod/mollified-zebra-redis-slave-785467c76c-fs56p   0/1       Running   0          2m
+
+NAME                                   TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/kubernetes                     ClusterIP   10.96.0.1       <none>        443/TCP    23m
+service/mollified-zebra-redis-master   ClusterIP   10.109.0.108    <none>        6379/TCP   2m
+service/mollified-zebra-redis-slave    ClusterIP   10.99.113.233   <none>        6379/TCP   2m
+
+NAME                                          DESIRED   CURRENT   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/mollified-zebra-redis-slave   1         1         1            0           2m
+
+NAME                                                     DESIRED   CURRENT   READY     AGE
+replicaset.apps/mollified-zebra-redis-slave-785467c76c   1         1         0         2m
+
+NAME                                            DESIRED   CURRENT   AGE
+statefulset.apps/mollified-zebra-redis-master   1         1         2m
+```
+
 ### Scale Containers
 Scaling the deployment will request Kubernetes to launch additional Pods. **These Pods will then automatically be load balanced using the exposed Service**.
 
