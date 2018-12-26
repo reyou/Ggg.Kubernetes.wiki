@@ -1,3 +1,11 @@
+### Uninstalling the Chart
+To uninstall/delete the deployment:
+```
+$ helm delete <chart-name>
+```
+
+The command **removes all the Kubernetes components** associated with the chart and **deletes the release**.
+
 ### README
   * Url:	https://github.com/reyou/Ggg.Kubernetes/blob/master/apps/app-docs/docs.helm.sh/README.md
 
