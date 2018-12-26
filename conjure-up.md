@@ -1,4 +1,4 @@
-### microk8s.kubectl
+### $ microk8s.kubectl
 
 ```
 $ microk8s.kubectl get all
