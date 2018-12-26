@@ -1,3 +1,10 @@
+### Export yaml, ylm file 
+```
+$ kubectl get all
+$ kubectl get all --export=true -o yaml
+$ kubectl get deploy {deploymentname} -o yaml --export
+```
+
 ### $ kubectl get all
 
 ```
