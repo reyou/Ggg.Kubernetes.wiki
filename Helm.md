@@ -1,8 +1,3 @@
-* Title:	Helm - The Kubernetes Package Manager
-  * Url:	https://helm.sh/
-  * Url:	https://docs.helm.sh/
-
-***
 ### $ helm
 
 ```
