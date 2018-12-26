@@ -1,3 +1,11 @@
+### microk8s.kubectl
+
+```
+$ microk8s.kubectl get all
+```
+
+***
+
 * https://conjure-up.io/
 * https://docs.conjure-up.io/devel/en/user-manual#users-of-lxd
 
