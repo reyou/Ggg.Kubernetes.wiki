@@ -2,6 +2,7 @@
   * Url:	https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux_atomic_host/7/html/getting_started_with_kubernetes/get_started_provisioning_storage_in_kubernetes
 
 ![](https://i.imgur.com/m5QZDX3.png)
+![](https://i.imgur.com/JM9fYol.png)
 ![](https://i.imgur.com/LRqQ5xD.png)
 
 ***
