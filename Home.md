@@ -1,5 +1,23 @@
+### Fetch Resources
+
+`fetchResources.sh`
+
+```
+#!/bin/bash
+# https://www.cyberciti.biz/faq/bash-infinite-loop/
+while true
+do
+    microk8s.kubectl get all
+    echo
+    echo "Press [CTRL+C] to stop.."
+	sleep 5
+    clear
+done
+```
+
 ### Stateful applications
 Administration of **stateful applications** and distributed systems on Kubernetes is a broad, complex topic
+Your cluster is configured to **dynamically provision PersistentVolumes**
 
 ***
 ### NodePort vs LoadBalancer
