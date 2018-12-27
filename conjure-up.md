@@ -1,3 +1,21 @@
+### Web UI (Dashboard) - Kubernetes
+ * Url:	https://kubernetes.io/docs/tasks/access-application-cluster/web-ui-dashboard/
+
+```
+$ microk8s.kubectl create -f https://raw.githubusercontent.com/kubernetes/dashboard/master/aio/deploy/recommended/kubernetes-dashboard.yaml
+
+url: https://10.152.183.80/#!/login
+```
+
+* Title:	DNS is crashlooping · Issue #67 · ubuntu/microk8s
+  * Url:	https://github.com/ubuntu/microk8s/issues/67
+
+```
+$ sudo ufw allow in on cbr0 && sudo ufw allow out on cbr0
+```
+
+***
+
 * Title:	ubuntu/microk8s: A kubernetes cluster in a snap
   * Url:	https://github.com/ubuntu/microk8s
 
