@@ -29,8 +29,7 @@ $ newgrp lxd
 ```
 
 This only allows the current shell to have access to the lxd group. 
-The **recommended way is to completely logout of your system so that **
-**the lxd group can be properly applied**.
+The **recommended way is to completely logout of your system so that the lxd group can be properly applied**.
 
 By default, Ubuntu Server has the lxd group associated with your default $USER. To verify, run the following:
 
