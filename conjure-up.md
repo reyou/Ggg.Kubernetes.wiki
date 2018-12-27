@@ -40,6 +40,46 @@ $ id
 uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),4(adm),27(sudo),129(lxd)
 ```
 
+## How to fix lxd ‘Failed container creation: No storage pool found. Please create a new storage pool.’ – TechOverflow
+Url:	https://techoverflow.net/2018/05/03/how-to-fix-lxd-failed-container-creation-no-storage-pool-found-please-create-a-new-storage-pool/
+
+You need to initialize lxd before using it:
+
+```
+$ lxd init
+
+config: {}
+networks:
+- config:
+    ipv4.address: auto
+    ipv6.address: auto
+  description: ""
+  managed: false
+  name: lxdbr1
+  type: ""
+storage_pools:
+- config:
+    size: 29GB
+  description: ""
+  name: default
+  driver: zfs
+profiles:
+- config: {}
+  description: ""
+  devices:
+    eth0:
+      name: eth0
+      nictype: bridged
+      parent: lxdbr1
+      type: nic
+    root:
+      path: /
+      pool: default
+      type: disk
+  name: default
+cluster: null
+```
+
 At least one storage pool must be created and the default profile be set to use that storage device:
 
 ```
@@ -108,45 +148,7 @@ $ lxc stop u1
 $ lxc delete u1
 ```
 
-### How to fix lxd ‘Failed container creation: No storage pool found. Please create a new storage pool.’ – TechOverflow
-Url:	https://techoverflow.net/2018/05/03/how-to-fix-lxd-failed-container-creation-no-storage-pool-found-please-create-a-new-storage-pool/
-
-You need to initialize lxd before using it:
-
-```
-$ lxd init
-
-config: {}
-networks:
-- config:
-    ipv4.address: auto
-    ipv6.address: auto
-  description: ""
-  managed: false
-  name: lxdbr1
-  type: ""
-storage_pools:
-- config:
-    size: 29GB
-  description: ""
-  name: default
-  driver: zfs
-profiles:
-- config: {}
-  description: ""
-  devices:
-    eth0:
-      name: eth0
-      nictype: bridged
-      parent: lxdbr1
-      type: nic
-    root:
-      path: /
-      pool: default
-      type: disk
-  name: default
-cluster: null
-```
+#
 
 ### Deploy Kubernetes / Summon a Spell
 To deploy solutions such as Kubernetes you will summon a spell:
