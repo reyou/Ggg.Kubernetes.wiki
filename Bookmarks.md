@@ -29,3 +29,5 @@
 
 ### education
 * https://instruqt.com/public/topics/getting-started-with-kubernetes
+* Title:	Getting Started with Kubernetes - Red Hat Customer Portal
+  * Url:	https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux_atomic_host/7/html/getting_started_with_kubernetes/
