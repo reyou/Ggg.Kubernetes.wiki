@@ -1,3 +1,7 @@
+### Stateful applications
+Administration of **stateful applications** and distributed systems on Kubernetes is a broad, complex topic
+
+***
 ### NodePort vs LoadBalancer
 
 * Title:	Services - Kubernetes
