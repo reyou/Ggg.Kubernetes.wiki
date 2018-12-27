@@ -5,6 +5,8 @@
 
 ```
 $ microk8s.kubectl get all
+$ microk8s.kubectl get all --all-namespaces
+$ microk8s.enable dns dashboard
 ```
 
 ***
