@@ -4,6 +4,7 @@
   * Url: https://github.com/reyou/Ggg.Kubernetes/tree/master/apps/app-docs/kubernetes.io/blog/local-persistent-volumes-beta
 
 ![](https://i.imgur.com/IWZa4Ra.png)
+![](https://i.imgur.com/7sYhbCt.png)
 
 ***
 
