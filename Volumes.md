@@ -3,7 +3,7 @@
   * Url:	https://kubernetes.io/blog/2018/04/13/local-persistent-volumes-beta/
   * Url: https://github.com/reyou/Ggg.Kubernetes/tree/master/apps/app-docs/kubernetes.io/blog/local-persistent-volumes-beta
 
-
+![](https://i.imgur.com/IWZa4Ra.png)
 
 ***
 
