@@ -1,3 +1,12 @@
+### Local Persistent Volumes
+* Title:	Local Persistent Volumes for Kubernetes Goes Beta - Kubernetes
+  * Url:	https://kubernetes.io/blog/2018/04/13/local-persistent-volumes-beta/
+  * Url: https://github.com/reyou/Ggg.Kubernetes/tree/master/apps/app-docs/kubernetes.io/blog/local-persistent-volumes-beta
+
+
+
+***
+
 ### Standard/Default Storage Class
 * Title:	Dynamic Provisioning and Storage Classes in Kubernetes - Kubernetes
   * Url:	https://kubernetes.io/blog/2017/03/dynamic-provisioning-and-storage-classes-kubernetes/
