@@ -1,4 +1,6 @@
 ### Standard/Default Storage Class
+* Title:	Dynamic Provisioning and Storage Classes in Kubernetes - Kubernetes
+  * Url:	https://kubernetes.io/blog/2017/03/dynamic-provisioning-and-storage-classes-kubernetes/
 
 ```
 kind: StorageClass
