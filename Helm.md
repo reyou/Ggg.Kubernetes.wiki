@@ -1,3 +1,12 @@
+### LEARN ABOUT RELEASES
+It’s easy to see what has been released using Helm:
+
+```
+$ helm ls
+NAME            	REVISION	UPDATED                 	STATUS  	CHART       	APP VERSION	NAMESPACE
+wintering-rodent	1       	Thu Oct 18 15:06:58 2018	DEPLOYED	mysql-0.10.1	5.7.14     	default
+```
+
 ### Uninstalling the Chart
 To uninstall/delete the deployment:
 ```
