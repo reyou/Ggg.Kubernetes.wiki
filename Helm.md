@@ -1,3 +1,7 @@
+### charts
+* Title:	charts/stable at master · helm/charts
+  * Url:	https://github.com/helm/charts/tree/master/stable
+
 ### LEARN ABOUT RELEASES
 It’s easy to see what has been released using Helm:
 
