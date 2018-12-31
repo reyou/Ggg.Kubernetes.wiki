@@ -1,3 +1,7 @@
+### helm-backup
+* Title:	maorfr/helm-backup: Helm plugin which performs backup/restore of releases in a namespace to/from a file
+  * Url:	https://github.com/maorfr/helm-backup
+
 ### charts
 * Title:	charts/stable at master · helm/charts
   * Url:	https://github.com/helm/charts/tree/master/stable
