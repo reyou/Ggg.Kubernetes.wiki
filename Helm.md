@@ -1,3 +1,12 @@
+### Helm export YAML files locally
+
+* Title:	Helm export YAML files locally (just use templating engine, do not send to Kubernetes) - Stack Overflow
+  * Url:	https://stackoverflow.com/questions/50584091/helm-export-yaml-files-locally-just-use-templating-engine-do-not-send-to-kuber
+
+```
+$ helm install --debug --dry-run  stable/redis-ha
+```
+
 ### helm-backup
 * Title:	maorfr/helm-backup: Helm plugin which performs backup/restore of releases in a namespace to/from a file
   * Url:	https://github.com/maorfr/helm-backup
