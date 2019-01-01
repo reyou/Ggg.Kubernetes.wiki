@@ -13,6 +13,21 @@
   * Url:	https://kubernetes.io/blog/2017/03/dynamic-provisioning-and-storage-classes-kubernetes/
 
 ```
+kind: PersistentVolume
+apiVersion: v1
+metadata:
+  name: pv1
+  labels:
+    type: local
+spec:
+  capacity:
+    storage: 10Gi
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: "/home/shipahi/Documents/microk8s/persistent/"
+```
+```
 kind: StorageClass
 apiVersion: storage.k8s.io/v1
 metadata:
@@ -23,6 +38,7 @@ provisioner: kubernetes.io/gce-pd
 parameters:
   type: pd-standard
 ```
+
 
 ***
 
