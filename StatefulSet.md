@@ -1,0 +1,1 @@
+A StatefulSet is a **group of pods treated as stateful units**, where each pod has **distinguishable network identity** and **always binds back to the same persistent storage on restart**. 
