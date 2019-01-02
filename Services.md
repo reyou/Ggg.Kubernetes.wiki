@@ -3,7 +3,37 @@
 
 * https://10.152.183.70/#!/deployment?namespace=default
 ```
-$ kubectl expose deployment echoserver --type=NodePort
+$ microk8s.kubectl expose deployment wordpress --type=NodePort --name wordpressnodeport
+```
+```
+{
+  "kind": "Service",
+  "apiVersion": "v1",
+  "metadata": {
+    "name": "wordpressnodeport",
+    "namespace": "default",       
+    "labels": {
+      "app": "wordpress"
+    }
+  },
+  "spec": {
+    "ports": [
+      {
+        "protocol": "TCP",
+        "port": 80,
+        "targetPort": 80,
+        "nodePort": 31369
+      }
+    ],
+    "selector": {
+      "app": "wordpress",
+      "tier": "frontend"
+    },
+    "type": "NodePort",
+    "sessionAffinity": "None",
+    "externalTrafficPolicy": "Cluster"
+  }
+}
 ```
 
 ### docker - kubernetes service external ip pending - Stack Overflow
