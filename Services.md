@@ -5,6 +5,8 @@
 ```
 $ microk8s.kubectl expose deployment wordpress --type=NodePort --name wordpressnodeport
 ```
+
+### NodePort
 ```
 {
   "kind": "Service",
@@ -21,7 +23,8 @@ $ microk8s.kubectl expose deployment wordpress --type=NodePort --name wordpressn
       {
         "protocol": "TCP",
         "port": 80,
-        "targetPort": 8080       
+        "targetPort": 8080,
+        "nodePort": 31865       
       }
     ],
     "selector": {
@@ -29,6 +32,37 @@ $ microk8s.kubectl expose deployment wordpress --type=NodePort --name wordpressn
       "tier": "frontend"
     },
     "type": "NodePort"
+  }
+}
+```
+
+### ClusterIP
+```
+{
+  "kind": "Service",
+  "apiVersion": "v1",
+  "metadata": {
+    "name": "clusterip",
+    "namespace": "default",  
+    "labels": {
+      "run": "source-ip-app"
+    }
+  },
+  "spec": {
+    "ports": [
+      {
+        "protocol": "TCP",
+        "port": 80,
+        "targetPort": 8080
+      }
+    ],
+    "selector": {
+      "run": "source-ip-app"
+    },   
+    "type": "ClusterIP",
+  },
+  "status": {
+    "loadBalancer": {}
   }
 }
 ```
