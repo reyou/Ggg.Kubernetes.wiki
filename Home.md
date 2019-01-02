@@ -2,7 +2,8 @@
 
 `fetchResources.sh`
 
-https://raw.githubusercontent.com/reyou/Ggg.Kubernetes/master/utilities/fetchResources.sh
+* https://github.com/reyou/Ggg.Kubernetes/blob/master/utilities/fetchResources.sh
+* https://raw.githubusercontent.com/reyou/Ggg.Kubernetes/master/utilities/fetchResources.sh
 
 ```
 $ wget -O - https://raw.githubusercontent.com/reyou/Ggg.Kubernetes/master/utilities/fetchResources.sh | bash
