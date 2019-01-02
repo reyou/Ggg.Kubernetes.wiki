@@ -66,6 +66,13 @@ As Pods successfully complete, the Job tracks the successful completions. When a
 A simple case is to create one Job object in order to reliably run one Pod to completion. The Job object will start a new Pod if the first Pod fails or is deleted (for example due to a node hardware failure or a node reboot).
 
 ***
+
+Kubernetes starts with three initial namespaces:
+
+* default The default namespace for objects with no other namespace
+* kube-system The namespace for objects created by the Kubernetes system
+* kube-public This namespace is created automatically and is readable by all users (including those not authenticated). This namespace is mostly reserved for cluster usage, in case that some resources should be visible and readable publicly throughout the whole cluster. The public aspect of this namespace is only a convention, not a requirement.
+
 It is not necessary to use multiple namespaces just to separate slightly different resources, such as different versions of the same software: **use labels to distinguish resources within the same namespace**.
 
 Namespaces provide a scope for names. **Names of resources need to be unique within a namespace**, but not across namespaces. Namespaces are a way to **divide cluster resources between multiple users** (via resource quota).
