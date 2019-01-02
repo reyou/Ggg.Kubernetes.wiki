@@ -1,3 +1,22 @@
+### Namespace
+
+When you create a Service, it creates a corresponding DNS entry. 
+This entry is of the form 
+
+```
+<service-name>.<namespace-name>.svc.cluster.local
+```
+ 
+which means that if a container just uses <service-name>, it will resolve to the service 
+which is local to a namespace. 
+
+This is useful for using the same configuration across multiple namespaces such as 
+Development, Staging and Production. 
+
+If you want to reach across namespaces, you need to use the fully qualified domain name (FQDN).
+
+***
+
 * Title:	containers - What's the difference between ClusterIP, NodePort and LoadBalancer service types in Kubernetes? - Stack Overflow
   * Url:	https://stackoverflow.com/questions/41509439/whats-the-difference-between-clusterip-nodeport-and-loadbalancer-service-types/54001483#54001483
 
