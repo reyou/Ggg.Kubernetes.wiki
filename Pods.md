@@ -17,3 +17,20 @@ a Pod might include both the container with your Node.js app as well as a differ
 The kubectl command **can create a proxy that will forward communications into the cluster-wide**, private network. The proxy can be terminated by pressing control-C and won't show any output while its running.
 
 **Pods** that are running inside Kubernetes are running on a private, isolated network. By default they are **visible from other pods and services within the same kubernetes cluster**, but not outside that network. When we use kubectl, we're interacting through an API endpoint to communicate with our application.
+
+## Examples
+### alpine-curl
+
+```
+apiVersion: v1
+kind: Pod
+metadata:
+  name: curlpod
+spec:
+  containers:
+  - name: curlcontainer
+    image: byrnedo/alpine-curl
+    # Just spin & wait forever
+    command: [ "sh", "-c", "--" ]
+    args: ["while true; do sleep 30; done;"]
+```
