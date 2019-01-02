@@ -1,3 +1,6 @@
+* Title:	containers - What's the difference between ClusterIP, NodePort and LoadBalancer service types in Kubernetes? - Stack Overflow
+  * Url:	https://stackoverflow.com/questions/41509439/whats-the-difference-between-clusterip-nodeport-and-loadbalancer-service-types/54001483#54001483
+
 * Title:	Kubernetes: Exposing Pods as a Service
   * Url:	https://www.stratoscale.com/blog/kubernetes/kubernetes-exposing-pods-service/
 
