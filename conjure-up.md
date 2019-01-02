@@ -1,3 +1,7 @@
+### Creating a kubeconfig file for a self-hosted Kubernetes cluster
+
+* https://github.com/reyou/Ggg.Kubernetes/tree/master/apps/app-web/docs.shippable.com/deploy/tutorial/create-kubeconfig-for-self-hosted-kubernetes-cluster
+
 ### Web UI (Dashboard) - Kubernetes
  * Url:	https://kubernetes.io/docs/tasks/access-application-cluster/web-ui-dashboard/
 
