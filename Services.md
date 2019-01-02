@@ -1,3 +1,11 @@
+* Title:	Kubernetes: Exposing Pods as a Service
+  * Url:	https://www.stratoscale.com/blog/kubernetes/kubernetes-exposing-pods-service/
+
+* https://10.152.183.70/#!/deployment?namespace=default
+```
+$ kubectl expose deployment echoserver --type=NodePort
+```
+
 ### docker - kubernetes service external ip pending - Stack Overflow
 Url:	https://stackoverflow.com/questions/44110876/kubernetes-service-external-ip-pending
 
