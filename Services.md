@@ -21,17 +21,14 @@ $ microk8s.kubectl expose deployment wordpress --type=NodePort --name wordpressn
       {
         "protocol": "TCP",
         "port": 80,
-        "targetPort": 80,
-        "nodePort": 31369
+        "targetPort": 8080       
       }
     ],
     "selector": {
       "app": "wordpress",
       "tier": "frontend"
     },
-    "type": "NodePort",
-    "sessionAffinity": "None",
-    "externalTrafficPolicy": "Cluster"
+    "type": "NodePort"
   }
 }
 ```
