@@ -140,3 +140,28 @@ $ curl host01:30080
 $ curl host01:30080
 <h1>This request was processed by host: webapp1-6c66d9cb4f-z2m5h</h1>
 ```
+
+### Examples
+
+#### example
+```
+apiVersion: apps/v1 # for versions before 1.9.0 use apps/v1beta2
+kind: Deployment
+metadata:
+  name: nginx-deployment
+spec:
+  selector:
+    matchLabels:
+      app: nginx
+  replicas: 2 # tells deployment to run 2 pods matching the template
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.7.9
+        ports:
+        - containerPort: 80
+```
