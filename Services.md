@@ -1,5 +1,7 @@
 ### Namespace
 
+Services have dedicated IP addresses and are available to the Container via DNS, if DNS addon is enabled. 
+
 When you create a Service, it creates a corresponding DNS entry. 
 This entry is of the form 
 
