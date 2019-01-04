@@ -1,3 +1,9 @@
+to mark a node **unschedulable**, run this command:
+
+```
+$ kubectl cordon $NODENAME
+```
+
 * Title:	Nodes - Kubernetes
   * Url:	https://kubernetes.io/docs/concepts/architecture/nodes/
 
