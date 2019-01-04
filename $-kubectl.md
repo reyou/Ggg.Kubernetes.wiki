@@ -1,3 +1,9 @@
+The kubectl tool supports verb-driven commands for creating some of the most common object types. The commands are named to be recognizable to users unfamiliar with the Kubernetes object types.
+
+* **run**: Create a new Deployment object to run Containers in one or more Pods.
+* **expose**: Create a new Service object to load balance traffic across Pods.
+* **autoscale**: Create a new Autoscaler object to automatically horizontally scale a controller, such as a Deployment.
+
 ### Export yaml, ylm file 
 ```
 $ kubectl get all
