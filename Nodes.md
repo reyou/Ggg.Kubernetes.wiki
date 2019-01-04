@@ -1,3 +1,7 @@
+Here’s the architecture of a Kubernetes cluster without the cloud controller manager:
+
+![](https://d33wubrfki0l68.cloudfront.net/e298a92e2454520dddefc3b4df28ad68f9b91c6f/70d52/images/docs/pre-ccm-arch.png)
+
 to mark a node **unschedulable**, run this command:
 
 ```
