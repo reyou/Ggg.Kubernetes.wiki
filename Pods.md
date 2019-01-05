@@ -1,3 +1,10 @@
+* Title:	Pod Overview - Kubernetes
+  * Url:	https://kubernetes.io/docs/concepts/workloads/pods/pod-overview/#working-with-pods
+
+You’ll **rarely create individual Pods directly** in Kubernetes–even singleton Pods. This is because Pods are designed as relatively ephemeral, disposable entities. When a Pod gets created (directly by you, or indirectly by a Controller), it is scheduled to run on a Node in your cluster. The Pod remains on that Node until the process is terminated, the pod object is deleted, the pod is evicted for lack of resources, or the Node fails.
+
+**Pods do not, by themselves, self-heal**. If a Pod is scheduled to a Node that fails, or if the scheduling operation itself fails, the Pod is deleted; likewise, a **Pod won’t survive an eviction due to a lack of resources or Node maintenance**. Kubernetes uses a higher-level abstraction, called a **Controller**, that handles the work of managing the relatively disposable Pod instances. Thus, while it is possible to use Pod directly, it’s **far more common in Kubernetes to manage your pods using a Controller**. See Pods and Controllers for more information on how Kubernetes uses Controllers to implement Pod scaling and healing.
+
 # pods
 
 ![](https://d33wubrfki0l68.cloudfront.net/fe03f68d8ede9815184852ca2a4fd30325e5d15a/98064/docs/tutorials/kubernetes-basics/public/images/module_03_pods.svg)
