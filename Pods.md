@@ -1,3 +1,16 @@
+### Pod lifetime
+Three types of controllers are available:
+
+1. **Use a Job for Pods that are expected to terminate**, for example, batch computations. Jobs are appropriate only for Pods with **restartPolicy** equal to **OnFailure** or **Never**.
+
+1. Use a ReplicationController, ReplicaSet, or Deployment for Pods that are not expected to terminate, for example, web servers. **ReplicationControllers** are appropriate only for Pods with a **restartPolicy** of **Always**.
+
+1. Use a **DaemonSet** for Pods that need to run **one per machine**, because they provide a machine-specific system service.
+
+***
+Once bound to a node, a Pod **will never be rebound to another node**.
+***
+
 In general, users shouldn’t need to create pods directly. **They should almost always use controllers even for singletons, for example, Deployments**. Controllers provide self-healing with a cluster scope, as well as replication and rollout management. Controllers like StatefulSet can also provide support to stateful pods.
 ***
 Containers within a **pod share an IP address and port space**, and can find each other via **localhost**. They can also communicate with each other using standard inter-process communications like SystemV semaphores or POSIX shared memory. **Containers in different pods have distinct IP addresses and can not communicate by IPC** without special configuration. These containers usually communicate with each other **via Pod IP addresses**.
