@@ -1,3 +1,21 @@
+### Horizontal Pod Autoscaler
+
+```
+apiVersion: autoscaling/v1
+kind: HorizontalPodAutoscaler
+metadata:
+  name: frontend-scaler
+spec:
+  scaleTargetRef:
+    kind: ReplicaSet
+    name: frontend
+  minReplicas: 3
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 50
+```
+
+***
+
 * Title:	ReplicaSet - Kubernetes
   * Url:	https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/
 
