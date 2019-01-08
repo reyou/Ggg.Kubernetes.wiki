@@ -1,3 +1,19 @@
+### kubernetes - Init Containers bypassing the command - Stack Overflow
+* Url:	https://stackoverflow.com/questions/54099897/init-containers-bypassing-the-command
+
+You can try it inside busybox yourself:
+```
+$ kubectl run -i --tty busybox --image=busybox --restart=Never -- sh
+```
+And then use your command:
+```
+$ until nslookup myservice; do echo waiting for myservice; sleep 2; done;
+```
+To fix this issue you can try something different, for example alpine.
+```
+$ kubectl run -i --tty alpine --image=alpine --restart=Never -- sh
+```
+
 ### Creating an alias
 
 ![](https://i.imgur.com/DOdbhTY.png)
