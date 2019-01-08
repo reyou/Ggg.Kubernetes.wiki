@@ -104,3 +104,7 @@ spec:
       timeoutSeconds: 1
     name: liveness
 ```
+
+### HTTP based liveness probe
+
+![](https://i.imgur.com/rFJSPue.png)
