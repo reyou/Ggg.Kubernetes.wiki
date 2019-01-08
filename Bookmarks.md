@@ -39,3 +39,7 @@
 ### images
 * Title:	byrnedo/alpine-curl - Docker Hub
   * Url:	https://hub.docker.com/r/byrnedo/alpine-curl/
+
+### tools
+* Title:	Kubernetes - Visual Studio Marketplace
+  * Url:	https://marketplace.visualstudio.com/items?itemName=ms-kubernetes-tools.vscode-kubernetes-tools
