@@ -1,3 +1,7 @@
+### Deleting (almost) all resources in a namespace
+
+![](https://i.imgur.com/kkoLmVh.png)
+
 The kubectl tool supports verb-driven commands for creating some of the most common object types. The commands are named to be recognizable to users unfamiliar with the Kubernetes object types.
 
 * **run**: Create a new Deployment object to run Containers in one or more Pods.
