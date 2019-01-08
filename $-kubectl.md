@@ -1,3 +1,7 @@
+### Creating an alias
+
+![](https://i.imgur.com/DOdbhTY.png)
+
 ### Deleting (almost) all resources in a namespace
 
 ![](https://i.imgur.com/kkoLmVh.png)
