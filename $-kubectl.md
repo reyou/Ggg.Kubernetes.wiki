@@ -8,6 +8,7 @@ $ kubectl run -i --tty busybox --image=busybox --restart=Never -- sh
 And then use your command:
 ```
 $ until nslookup myservice; do echo waiting for myservice; sleep 2; done;
+$ nslookup test; echo $?
 ```
 To fix this issue you can try something different, for example alpine.
 ```
