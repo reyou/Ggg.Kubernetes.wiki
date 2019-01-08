@@ -1,5 +1,3 @@
-![](https://i.imgur.com/Ef2aVoa.png)
-
 The kubectl tool supports verb-driven commands for creating some of the most common object types. The commands are named to be recognizable to users unfamiliar with the Kubernetes object types.
 
 * **run**: Create a new Deployment object to run Containers in one or more Pods.
@@ -535,3 +533,6 @@ Usage:
 
 Use "kubectl <command> --help" for more information about a given command.
 ```
+
+### Configuring kubectl edit to use different text editor
+![](https://i.imgur.com/Ef2aVoa.png)
