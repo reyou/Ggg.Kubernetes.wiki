@@ -116,6 +116,9 @@ Kubernetes **Pods are mortal**. Pods in fact have a lifecycle. When a worker nod
 
 ***
 ### Headless Service
+* Title:	What is the use of a headless service in Kubernetes? - Quora
+  * Url:	https://www.quora.com/What-is-the-use-of-a-headless-service-in-Kubernetes
+
 ![](https://i.imgur.com/Dsf5s0m.png)
 ***
 
