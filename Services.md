@@ -114,6 +114,11 @@ Kubernetes **Pods are mortal**. Pods in fact have a lifecycle. When a worker nod
 
 ![](https://i.imgur.com/UsIivNU.png)
 
+***
+### Headless Service
+![](https://i.imgur.com/Dsf5s0m.png)
+***
+
 The easiest way to create a Service and expose an app is by using kubectl expose. For example
 
 ```
