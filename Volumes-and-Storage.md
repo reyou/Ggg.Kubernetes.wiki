@@ -1,3 +1,7 @@
+### The complete picture of dynamic provisioning of PersistentVolumes
+
+![](https://i.imgur.com/IdHRvrQ.png)
+
 ### Local Persistent Volumes
 * Title:	Local Persistent Volumes for Kubernetes Goes Beta - Kubernetes
   * Url:	https://kubernetes.io/blog/2018/04/13/local-persistent-volumes-beta/
