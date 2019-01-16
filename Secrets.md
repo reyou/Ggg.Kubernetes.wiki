@@ -1,3 +1,6 @@
+### Combining a ConfigMap and a Secret to run a pod
+![](https://i.imgur.com/5qi6POq.png)
+
 ### YAML definition of the pod and mount the secret
 ![](https://i.imgur.com/s8bpkbU.png)
 ![](https://i.imgur.com/RbjpYsW.png)
