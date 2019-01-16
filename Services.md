@@ -119,6 +119,52 @@ Kubernetes **Pods are mortal**. Pods in fact have a lifecycle. When a worker nod
 * Title:	What is the use of a headless service in Kubernetes? - Quora
   * Url:	https://www.quora.com/What-is-the-use-of-a-headless-service-in-Kubernetes
 
+```
+$ kubectl get pods
+NAME         READY    STATUS    RESTARTS    AGE 
+djangoapp-0   1/1    Running       0        31m 
+djangoapp-1   1/1    Running       0        31m         
+djangoapp-2   1/1    Running       0        31m
+ 
+##djangoservice.yaml
+apiVersion: v1 
+kind: Service 
+metadata: 
+  name: djangoapp-server 
+  labels: 
+    app: djangoapp
+spec: 
+  clusterIP: None
+  ports: 
+  - port: 8080 
+    name: server 
+selector:
+  app: djangoapp
+```
+
+Standard service - you will get the clusterIP value:
+````
+$ kubectl exec djangoapp-0 -- nslookup djangoapp 
+Server: 10.0.0.12 
+Address: 10.0.0.12#51
+ 
+Name: djangoapp.default.svc.cluster.local 
+Address: 10.0.0.210
+````
+Headless service - you will get the IP of each Pod:
+````
+$ kubectl exec djangoapp-0 -- nslookup djangoapp 
+Server: 10.0.0.12 
+Address: 10.0.0.12#51 
+ 
+Name: djangoapp.default.svc.cluster.local 
+Address: 172.17.0.1 
+Name: djangoapp.default.svc.cluster.local 
+Address: 172.17.0.2 
+Name: djangoapp.default.svc.cluster.local 
+Address: 172.17.0.3
+````
+
 ![](https://i.imgur.com/Dsf5s0m.png)
 ***
 
