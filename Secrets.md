@@ -1,3 +1,7 @@
+### YAML definition of the pod and mount the secret
+![](https://i.imgur.com/s8bpkbU.png)
+![](https://i.imgur.com/RbjpYsW.png)
+***
 Just like configmaps, secrets can be exposed as either environment variables or files.
 
 To specify a regular environment variable, a deployment definition would contain the env key.
