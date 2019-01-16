@@ -1,3 +1,12 @@
+Jobs are **complementary to Replication Controllers**. 
+
+A **Replication Controller** manages pods which are **not expected to terminate** (e.g. web servers), and 
+a **Job** manages pods **that are expected to terminate** (e.g. batch jobs).
+
+As discussed in Pod Lifecycle, Job is only appropriate for pods with RestartPolicy equal to OnFailure or Never. (Note: If RestartPolicy is not set, the default value is Always.)
+
+***
+
 * Title:	Jobs - Run to Completion - Kubernetes
   * Url:	https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
 
