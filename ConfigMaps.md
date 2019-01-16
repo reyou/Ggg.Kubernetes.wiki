@@ -1,3 +1,16 @@
+### Two different ConfigMaps with the same name used in different environments
+
+![](https://i.imgur.com/V8RTabR.png)
+
+### Pod with env vars from all entries of a ConfigMap
+
+![](https://i.imgur.com/4fa0fh3.png)
+
+### Passing ConfigMap entries to a pod as files in a volume
+
+![](https://i.imgur.com/wrfVMmZ.png)
+
+***
 Changes to a ConfigMap **will not** reflect directly in a Pod, however. For the changes to take effect, the Pod needs to be **restarted**.
 
 ![](https://i.imgur.com/mo6p9RT.png)
