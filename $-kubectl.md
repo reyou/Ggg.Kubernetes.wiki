@@ -1,3 +1,12 @@
+### Testing whether nginx is using the cert and key from the secret
+
+![](https://i.imgur.com/fwpU1uX.png)
+
+### Displaying the server certificate sent by Nginx
+![](https://i.imgur.com/8ETUuPK.png)
+
+***
+
 ### kubernetes - Init Containers bypassing the command - Stack Overflow
 * Url:	https://stackoverflow.com/questions/54099897/init-containers-bypassing-the-command
 
