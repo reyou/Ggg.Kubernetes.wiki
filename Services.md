@@ -1,3 +1,7 @@
+### Exposing the Service
+
+For some parts of your applications you may want to expose a Service onto an external IP address. Kubernetes supports two ways of doing this: **NodePorts and LoadBalancers**. The Service created in the last section already used NodePort, so your nginx HTTPS replica is ready to serve traffic on the internet if your node has a public IP.
+
 ### Namespace
 
 Services have dedicated IP addresses and are available to the Container via DNS, if DNS addon is enabled. 
