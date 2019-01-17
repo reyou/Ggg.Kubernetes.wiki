@@ -1,3 +1,40 @@
+### Using Secrets as Files from a Pod
+
+```
+apiVersion: v1
+kind: Secret
+metadata:
+  name: mysecret
+type: Opaque
+stringData:
+  config.yaml: |-
+    apiUrl: "https://my.api.com/api/v1"
+    username: {{username}}
+    password: {{password}}
+```
+```
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mypod
+spec:
+  containers:
+    - name: mypod
+      image: redis
+      volumeMounts:
+        - name: foo
+          mountPath: "/etc/foo"
+          readOnly: true
+  volumes:
+    - name: foo
+      secret:
+        secretName: mysecret
+```
+
+![](https://i.imgur.com/Hv2jm91.png)
+
+![](https://i.imgur.com/DrDbHN7.png)
+
 ### Combining a ConfigMap and a Secret to run a pod
 ![](https://i.imgur.com/5qi6POq.png)
 
