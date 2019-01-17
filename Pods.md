@@ -1,3 +1,11 @@
+### SSH into pod
+
+```
+$ microk8s.kubectl get pods
+$ microk8s.kubectl exec -it <pod-name> -- /bin/bash
+$ microk8s.kubectl exec -it my-nginx-64fc468bd4-kbn85 -- /bin/bash
+```
+
 ### Connecting Applications with Services - Kubernetes
 
 Kubernetes assumes that pods can communicate with other pods, regardless of which host they land on. We give every pod its own **cluster-private-IP address** so you do not need to explicitly create links between pods or mapping container ports to host ports. This means that **containers within a Pod can all reach each other’s ports on localhost**, and all pods in a cluster can see each other without NAT. 
