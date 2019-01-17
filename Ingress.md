@@ -1,6 +1,8 @@
 * Title:	Installation Guide - NGINX Ingress Controller
   * Url:	https://kubernetes.github.io/ingress-nginx/deploy/
 
+* Title:	Ingress - Kubernetes
+  * Url:	https://kubernetes.io/docs/concepts/services-networking/ingress/
 
 ### Exposing multiple services
 ![](https://i.imgur.com/UBYjvEe.png)
