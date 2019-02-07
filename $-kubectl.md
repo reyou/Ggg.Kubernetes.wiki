@@ -453,6 +453,13 @@ Use "kubectl options" for a list of global command-line options (applies to all 
 ```
 
 ### $ kubectl config
+
+```
+$ export KUBECONFIG=/home/xyz-user/k8s/admin.conf
+$ kubectl set-context xyz-context --kube-config=~/k8s/admin.conf
+$ kubectl config get-contexts
+```
+
 ```
 Modify kubeconfig files using subcommands like "kubectl config set current-context my-context"
 
