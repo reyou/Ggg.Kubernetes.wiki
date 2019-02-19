@@ -249,7 +249,7 @@ Starting to serve on 127.0.0.1:8001
 * http://localhost:8001/api/v1/pods
 * http://localhost:8001/api/v1/secrets
 * http://localhost:8001/logs/
-
+* http://localhost:8001/api/v1/namespaces/kube-system/services/https:kubernetes-dashboard:/proxy/#!/overview?namespace=default  
 ```
 {
   "paths": [
