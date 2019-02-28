@@ -22,7 +22,7 @@ resources:
 
 The unit suffix m stands for “**thousandth of a core**,” so this resources object specifies that the container process needs **50/1000 of a core (5%)** and is allowed to use at most **100/1000 of a core (10%)**. Likewise 2000m would be two full cores, which can also be specified as 2 or 2.0. 
 
-The unit suffix **Mi** stands for **mebibytes**, and so this resource object specifies that the container needs **50 Mi and can use at most 100 Mi**. 
+The unit suffix **Mi** stands for **mebibytes**, and so this resource object specifies that the container needs **50 Mi and can use at most 100 Mi**. Memory resources are defined in bytes. Normally, you give a **mebibyte value for memory (this is basically the same thing as a megabyte**), but you can give anything from bytes to petabytes.
 
 * * * 
 
