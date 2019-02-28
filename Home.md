@@ -1,12 +1,3 @@
-### Title:	Mebibyte - Wikipedia
-  * Url:	https://en.wikipedia.org/wiki/Mebibyte
-
-```
-1 MiB = 2^20 bytes = 1024 kibibytes = 1 048 576 bytes
-32 Mib = 
-1024 MiB = 1 gibibyte (GiB)
-```
-
 ### Fetch Resources
 
 `fetchResources.sh`
