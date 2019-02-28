@@ -1,3 +1,28 @@
+### Title:	Mebibyte - Wikipedia
+  * Url:	https://en.wikipedia.org/wiki/Mebibyte
+
+```
+1 MiB = 2^20 bytes = 1024 kibibytes = 1 048 576 bytes
+100 MiB = 104 Megabyte
+1024 MiB = 1 gibibyte (GiB) = 1.07374 Gigabyte
+```
+
+```
+resources:
+  requests:
+    memory: 50Mi
+    cpu: 50m
+  limits:
+    memory: 100Mi
+    cpu: 100m
+```
+
+The unit suffix m stands for “**thousandth of a core**,” so this resources object specifies that the container process needs **50/1000 of a core (5%)** and is allowed to use at most **100/1000 of a core (10%)**. Likewise 2000m would be two full cores, which can also be specified as 2 or 2.0. 
+
+The unit suffix **Mi** stands for **mebibytes**, and so this resource object specifies that the container needs **50 Mi and can use at most 100 Mi**. 
+
+* * * 
+
 ### SSH into pod
 
 ```
