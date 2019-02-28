@@ -1,6 +1,9 @@
 ### Title:	Mebibyte - Wikipedia
   * Url:	https://en.wikipedia.org/wiki/Mebibyte
 
+* Title:	Kubernetes best practices: Resource requests and limits | Google Cloud Blog
+  * Url:	https://cloud.google.com/blog/products/gcp/kubernetes-best-practices-resource-requests-and-limits
+
 ```
 1 MiB = 2^20 bytes = 1024 kibibytes = 1 048 576 bytes
 100 MiB = 104 Megabyte
