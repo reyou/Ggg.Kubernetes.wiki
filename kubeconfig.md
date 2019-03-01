@@ -4,6 +4,12 @@
 * Title:	Configure Access to Multiple Clusters - Kubernetes
   * Url:	https://kubernetes.io/docs/tasks/access-application-cluster/configure-access-multiple-clusters/
 
+### Files to edit
+```
+~/.kube/config
+/root/.kube/config
+```
+
 ### $ kubectl config
 
 ````
