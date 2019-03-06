@@ -1,3 +1,6 @@
+* Title:	Grafana Dashboards - discover and share dashboards for Grafana. | Grafana Labs
+  * Url:	https://grafana.com/dashboards
+
 * Title:	Monitor your Kubernetes Cluster – Kevin Monroe – Medium
   * Url:	https://medium.com/@kwmonroe/monitor-your-kubernetes-cluster-a856d2603ec3
 
