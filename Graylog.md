@@ -1,3 +1,6 @@
+* Title:	Dashboards — Graylog 2.3.2 documentation
+  * Url:	http://docs.graylog.org/en/2.3/pages/dashboards.html
+
 * Title:	Monitor your Kubernetes Cluster – Kevin Monroe – Medium
   * Url:	https://medium.com/@kwmonroe/monitor-your-kubernetes-cluster-a856d2603ec3
 
