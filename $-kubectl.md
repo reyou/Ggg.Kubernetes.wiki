@@ -159,6 +159,13 @@ Next let’s start a bash session in the Pod’s container:
 $ kubectl exec -ti $POD_NAME bash
 ```
 
+* Title:	Get a Shell to a Running Container - Kubernetes
+  * Url:	https://kubernetes.io/docs/tasks/debug-application-cluster/get-shell-running-container/
+
+```
+kubectl exec -it shell-demo -- /bin/bash
+```
+
 The most common operations can be done with the following kubectl commands:
 
 1. **kubectl get** - list resources
