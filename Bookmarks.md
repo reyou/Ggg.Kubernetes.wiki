@@ -43,3 +43,6 @@
 ### tools
 * Title:	Kubernetes - Visual Studio Marketplace
   * Url:	https://marketplace.visualstudio.com/items?itemName=ms-kubernetes-tools.vscode-kubernetes-tools
+
+* Title:	openshift/service-idler: A controller for idling and unidling groups of scalable Kubernetes resources
+  * Url:	https://github.com/openshift/service-idler
