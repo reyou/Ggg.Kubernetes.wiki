@@ -252,6 +252,10 @@ $ kubectl delete deployment <name>
 ```
 ***
 
+### $ kubectl run 
+
+![](https://i.imgur.com/DQTEyED.png)
+
 * https://instruqt.com/public/tracks/deploying-an-app-on-kubernetes/challenges/run-an-application/notes  
 
 The **Deployment instructs Kubernetes how to create and update instances of your application**.
