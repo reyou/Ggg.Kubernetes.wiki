@@ -8,7 +8,10 @@
 ***
 
 ### kubernetes - Init Containers bypassing the command - Stack Overflow
+#### $ kubectl run
 * Url:	https://stackoverflow.com/questions/54099897/init-containers-bypassing-the-command
+
+![](https://i.imgur.com/DQTEyED.png)
 
 You can try it inside busybox yourself:
 ```
