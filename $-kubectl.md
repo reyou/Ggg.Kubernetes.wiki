@@ -1,3 +1,11 @@
+### How to stop a self-built kubernetes cluster
+Url:	https://stackoverflow.com/questions/53973872/how-to-stop-a-self-built-kubernetes-cluster
+
+```
+$ kubectl drain k8s-linuxlite --force --delete-local-data
+$ kubeadm reset
+```
+
 ### Testing whether nginx is using the cert and key from the secret
 
 ![](https://i.imgur.com/fwpU1uX.png)
