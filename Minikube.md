@@ -1,3 +1,46 @@
+### $ minikube start --vm-driver=none
+```
+Starting local Kubernetes v1.13.2 cluster...
+Starting VM...
+Getting VM IP address...
+Moving files into cluster...
+Setting up certs...
+Connecting to cluster...
+Setting up kubeconfig...
+Stopping extra container runtimes...
+Starting cluster components...
+Verifying kubelet health ...
+Verifying apiserver health ...
+Kubectl is now configured to use the cluster.
+===================
+WARNING: IT IS RECOMMENDED NOT TO RUN THE NONE DRIVER ON PERSONAL WORKSTATIONS
+	The 'none' driver will run an insecure kubernetes apiserver as root 
+that may leave the host vulnerable to CSRF attacks
+
+When using the none driver, the kubectl config and credentials generated will 
+be root owned and will appear in the root home directory.
+You will need to move the files to the appropriate location and then set 
+the correct permissions.  An example of this is below:
+
+	sudo mv /root/.kube $HOME/.kube # this will write over any previous configuration
+	sudo chown -R $USER $HOME/.kube
+	sudo chgrp -R $USER $HOME/.kube
+
+	sudo mv /root/.minikube $HOME/.minikube # this will write over any previous configuration
+	sudo chown -R $USER $HOME/.minikube
+	sudo chgrp -R $USER $HOME/.minikube
+
+This can also be done automatically by setting the env var CHANGE_MINIKUBE_NONE_USER=true
+Loading cached images from config file.
+
+
+Everything looks great. Please enjoy minikube!
+
+```
+
+***
+
+
 * Title:	port 10251 and 10252 are in use · Issue #339 · kubernetes/kubeadm
   * Url:	https://github.com/kubernetes/kubeadm/issues/339
 
@@ -10,6 +53,7 @@ $ kill 4366
 $ kill 4353
 ````
 
+### $ minikube
 
 ````
 Minikube is a CLI tool that provisions and manages single-node Kubernetes clusters optimized for development workflows.
