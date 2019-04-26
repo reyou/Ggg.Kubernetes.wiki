@@ -1,3 +1,16 @@
+* Title:	port 10251 and 10252 are in use · Issue #339 · kubernetes/kubeadm
+  * Url:	https://github.com/kubernetes/kubeadm/issues/339
+
+````
+$ netstat -lnp | grep 1025
+tcp6       0      0 :::10251                :::*                    LISTEN      4366/kube-scheduler
+tcp6       0      0 :::10252                :::*                    LISTEN      4353/kube-controlle
+
+$ kill 4366
+$ kill 4353
+````
+
+
 ````
 Minikube is a CLI tool that provisions and manages single-node Kubernetes clusters optimized for development workflows.
 
