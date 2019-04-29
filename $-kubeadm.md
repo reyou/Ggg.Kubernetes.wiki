@@ -1,19 +1,3 @@
-### web-based dashboard
-Kubernetes has a web-based dashboard UI giving visibility into the Kubernetes cluster.
-
-Deploy the dashboard yaml with the command 
-
-```
-$ kubectl apply -f dashboard.yaml
-```
-
-The dashboard is deployed into the kube-system namespace. View the status of the deployment with 
-
-```
-$ kubectl get pods -n kube-system
-```
-***
-
 **Using Kubectl, it's possible to deploy pods**. Commands are always issued for the Master with each node only responsible for executing the workloads.
 
 The command below create a Pod based on the Docker Image katacoda/docker-http-server.
