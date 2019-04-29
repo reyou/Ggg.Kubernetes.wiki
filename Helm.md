@@ -1,5 +1,7 @@
 ### Helm export YAML files locally
 
+![](https://i.imgur.com/Z01uSvH.png)
+
 * Title:	Helm export YAML files locally (just use templating engine, do not send to Kubernetes) - Stack Overflow
   * Url:	https://stackoverflow.com/questions/50584091/helm-export-yaml-files-locally-just-use-templating-engine-do-not-send-to-kuber
 
