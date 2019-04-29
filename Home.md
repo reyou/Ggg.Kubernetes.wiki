@@ -1,3 +1,12 @@
+### Namespaces and aliases
+
+To easily switch between namespaces, define an alias like this. 
+You can then switch between namespaces with 
+```
+$ alias kcd='kubectl config set-context $(kubectl config current-context) --namespace '
+$ kcd some-namespace 
+```
+
 ### Fetch Resources
 
 `fetchResources.sh`
