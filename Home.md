@@ -1,3 +1,11 @@
+### Components
+
+* docker —The **container runtime**
+* kubelet —The Kubernetes **node agent**, which will run everything for you
+* kubeadm —A **tool for deploying** **multi-node** Kubernetes clusters
+* kubectl —The **command line tool for interacting** with Kubernetes
+* kubernetes-cni —The Kubernetes Container **Networking Interface**
+
 ### Namespaces and aliases
 
 To easily switch between namespaces, define an alias like this. 
