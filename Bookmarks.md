@@ -12,6 +12,8 @@
 * https://github.com/udacity/ud615/tree/master/kubernetes
 
 ### web
+* Title:	box/kube-applier: kube-applier enables automated deployment and declarative configuration for your Kubernetes cluster.
+  * Url:	https://github.com/box/kube-applier
 * Title:	Metacontroller
   * Url:	https://metacontroller.app/
 * https://static.brandonpotter.com/kubernetes/DeploymentBuilder.html
