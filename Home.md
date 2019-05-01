@@ -1,3 +1,7 @@
+### Cluster Federation with clusters in different geographical locations
+
+![](https://i.imgur.com/ZZNPUxj.png)
+
 ### Components
 
 * docker —The **container runtime**
